@@ -17,10 +17,13 @@ LINE = (
 
 OUTPUT_PATH = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
 
+# Gate limit from the kit rules: entry must be 1-240 chars.
+MAX_CHARS = 240
+
 
 def main() -> None:
     line = LINE
-    assert 1 <= len(line) <= 240, f"line is {len(line)} chars, must be 1-240"
+    assert 1 <= len(line) <= MAX_CHARS, f"line is {len(line)} chars, must be 1-{MAX_CHARS}"
     assert line.strip(), "line must not be only whitespace"
     assert "\n" not in line and "\r" not in line, "line must be a single line"
 
